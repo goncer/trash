@@ -7,7 +7,7 @@
 
   const els = {
     setup: $("setup"), running: $("running"), done: $("done"),
-    startTime: $("startTime"), hoursVal: $("hoursVal"), minsVal: $("minsVal"),
+    startTime: $("startTime"), nowBtn: $("nowBtn"), hoursVal: $("hoursVal"), minsVal: $("minsVal"),
     leavePreview: $("leavePreview"), startBtn: $("startBtn"),
     countdown: $("countdown"), bar: $("bar"), leaveAtRunning: $("leaveAtRunning"),
     calBtn: $("calBtn"), notifBtn: $("notifBtn"), resetBtn: $("resetBtn"),
@@ -25,9 +25,16 @@
 
   /* ---------- setup screen ---------- */
 
+  // Current wall-clock time in Madrid (Europe/Madrid), as "HH:MM".
   function nowHHMM() {
-    const d = new Date();
-    return `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Europe/Madrid",
+      hourCycle: "h23",
+      hour: "2-digit",
+      minute: "2-digit",
+    }).formatToParts(new Date());
+    const get = (t) => parts.find((p) => p.type === t).value;
+    return `${get("hour")}:${get("minute")}`;
   }
 
   function parseStart() {
@@ -61,6 +68,11 @@
       adjust(b.dataset.adj, Number(b.dataset.delta))));
 
   els.startTime.addEventListener("change", updatePreview);
+
+  els.nowBtn.addEventListener("click", () => {
+    els.startTime.value = nowHHMM();
+    updatePreview();
+  });
 
   /* ---------- session lifecycle ---------- */
 

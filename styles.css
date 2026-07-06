@@ -58,8 +58,11 @@ body {
 .field { display: block; margin-bottom: 20px; }
 .field > span { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; font-weight: 600; }
 
+.timeRow { display: flex; gap: 10px; }
+
 input[type="time"] {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   font-size: 1.5rem;
   padding: 12px 14px;
   border-radius: 14px;
@@ -68,6 +71,20 @@ input[type="time"] {
   color: var(--text);
   font-family: inherit;
 }
+
+.nowBtn {
+  flex: 0 0 auto;
+  padding: 0 20px;
+  border-radius: 14px;
+  border: 1px solid var(--ring);
+  background: rgba(59, 130, 246, 0.15);
+  color: var(--blue-2);
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+.nowBtn:active { transform: scale(0.96); }
 
 .hm { display: flex; gap: 12px; }
 .stepper {
