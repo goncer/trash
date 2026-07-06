@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Time to Leave</title>
+  <meta name="description" content="Set your work hours and get pinged when it's time to leave." />
+
+  <!-- PWA / iOS home-screen -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Time to Leave" />
+  <link rel="apple-touch-icon" href="icons/icon-180.png" />
+  <link rel="icon" href="icons/icon-192.png" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="head">
+      <h1>Time to Leave</h1>
+      <p class="sub">Clock in, and I'll ping you when your shift is done.</p>
+    </header>
+
+    <!-- SETUP -->
+    <section id="setup" class="card">
+      <label class="field">
+        <span>I started work at</span>
+        <input type="time" id="startTime" />
+      </label>
+
+      <label class="field">
+        <span>Shift length</span>
+        <div class="hm">
+          <div class="stepper">
+            <button type="button" data-adj="hours" data-delta="-1" aria-label="less hours">−</button>
+            <div class="val"><output id="hoursVal">8</output><small>h</small></div>
+            <button type="button" data-adj="hours" data-delta="1" aria-label="more hours">+</button>
+          </div>
+          <div class="stepper">
+            <button type="button" data-adj="mins" data-delta="-15" aria-label="less minutes">−</button>
+            <div class="val"><output id="minsVal">00</output><small>m</small></div>
+            <button type="button" data-adj="mins" data-delta="15" aria-label="more minutes">+</button>
+          </div>
+        </div>
+      </label>
+
+      <p class="leaveAt">Leave at <strong id="leavePreview">—</strong></p>
+
+      <button id="startBtn" class="primary">Start countdown</button>
+    </section>
+
+    <!-- RUNNING -->
+    <section id="running" class="card hidden">
+      <p class="label">Time until you leave</p>
+      <div id="countdown" class="countdown">00:00:00</div>
+      <div id="progress" class="progress"><div id="bar" class="bar"></div></div>
+      <p class="leaveAt">Leaving at <strong id="leaveAtRunning">—</strong></p>
+
+      <div class="actions">
+        <button id="calBtn" class="secondary">📅 Set a phone alarm (reliable)</button>
+        <button id="notifBtn" class="ghost">🔔 Enable in-app alerts</button>
+        <button id="resetBtn" class="ghost danger">Reset</button>
+      </div>
+
+      <p id="hint" class="hint"></p>
+    </section>
+
+    <!-- DONE -->
+    <section id="done" class="card done hidden">
+      <div class="bigemoji">🎉</div>
+      <h2>Time to leave!</h2>
+      <p>Your shift is over. Go home.</p>
+      <button id="againBtn" class="primary">Start a new day</button>
+    </section>
+
+    <footer class="foot">
+      <p>Runs entirely on your phone. Nothing is sent anywhere.</p>
+      <p class="tip">Tip: on iPhone tap <b>Share → Add to Home Screen</b> to use it like a real app.</p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
